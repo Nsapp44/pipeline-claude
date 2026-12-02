@@ -5,7 +5,7 @@ description: Réduire le CLAUDE.md d'un projet sous ~15 Ko sans rien perdre (dé
 
 # Ménage du CLAUDE.md d'un projet
 
-**Exclu : le CLAUDE.md global (`~/.claude/CLAUDE.md`) n'est JAMAIS traité par ce skill** (décision de Nolann, 12/10) ; seulement les CLAUDE.md de projets. Si on te le demande pour le global, refuser et le rappeler.
+**CLAUDE.md global (`~/.claude/CLAUDE.md`) : jamais seul.** l'utilisateur l'a interdit sans accord préalable (12/10), mais le skill s'applique (01/11) : AVANT de toucher, l'avertir (taille actuelle / plafond, ce que tu comptes sortir et où) via pop-up `AskUserQuestion`, attendre son OK, garder la copie « avant ménage » dans `docs/`.
 
 But : CLAUDE.md ≤ 15 Ko (≈ 150 lignes de 100 caractères), relu à chaque message ; **rien de perdu**.
 

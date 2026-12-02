@@ -8,7 +8,7 @@ description: À utiliser pour transformer un projet en BEAU dépôt public GitHu
 Exemple de référence : un dépôt public déjà publié (ton et structure à imiter).
 
 ## 1. État des lieux (avant d'écrire)
-- Licence du projet et de tout code repris (upstream, bibliothèques) : l'écrire dans le README, citer l'auteur d'origine, dire à Nolann si l'usage commercial est permis. Licence absente ou douteuse = ne pas copier, prévenir.
+- Licence du projet et de tout code repris (upstream, bibliothèques) : l'écrire dans le README, citer l'auteur d'origine, dire à l'utilisateur si l'usage commercial est permis. Licence absente ou douteuse = ne pas copier, prévenir.
 - Chercher ce qui existe (dépôts similaires) pour s'en inspirer ; ne reprendre du texte que sous licence permissive.
 
 ## 2. Anonymiser (dans une COPIE de publication, jamais dans la source)
@@ -36,4 +36,4 @@ Méthode « canvas » (utilisée sur Bureau entreprise) : dans la page, appeler 
 ## 5. Avant le push
 1. `bash ~/.claude/skills/publier-repo/scan.sh <dossier>` → doit afficher PROPRE (skill `publier-repo`).
 2. Relire le README rendu sur GitHub après push (images, liens, schéma).
-3. **Push normal seulement.** Jamais de `--force` sans le « ok » explicite de Nolann (réécriture d'historique : voir `publier-repo`).
+3. **Push normal seulement.** Jamais de `--force` sans le « ok » explicite de l'utilisateur (réécriture d'historique : voir `publier-repo`).

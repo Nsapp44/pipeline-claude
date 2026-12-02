@@ -17,7 +17,7 @@ try:
 except Exception:
     sys.exit(0)
 
-# Seuls les messages TAPES par Nolann sont bloques. Tout ce que Claude s'est auto-programme ou recoit d'une
+# Seuls les messages TAPES par l'utilisateur sont bloques. Tout ce que Claude s'est auto-programme ou recoit d'une
 # autre source passe : taches planifiees, reveils (/loop, ScheduleWakeup), notifications, messages entre
 # conversations, evenements du bureau. Un retour de rendu auto-programme ne doit jamais etre bloque.
 _p = str(data.get("prompt", "")).lstrip()

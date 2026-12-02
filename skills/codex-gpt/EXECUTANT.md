@@ -4,7 +4,7 @@
 Source de vérité des mesures : le `SUIVI.md` et `docs/mesures.md` du projet. Détail ancien : `docs/codex_a_reinjecter.md`.
 
 ## Principes
-- **Décision Nolann 16/10 (bancs T8/T9, 2 runs)** : par défaut Sonnet seul (meilleur rapport qualité/jauge). Codex seulement pour
+- **Décision l'utilisateur 16/10 (bancs T8/T9, 2 runs)** : par défaut Sonnet seul (meilleur rapport qualité/jauge). Codex seulement pour
   (a) analyse difficile (note 4,17 contre 3,0) et (b) code borné contrôlé par un correcteur automatique : dans ces cas PAS de
   « vérif Claude » derrière (le correcteur tranche), c'est ce qui rend la chaîne chère en jauge (+10 pts). Sans OpenAI (compte
   du travail) : Sonnet seul ; `architecte` seulement aux déclencheurs (test rouge après 2 corrections, contradiction, bug profond).
@@ -34,7 +34,7 @@ Source de vérité des mesures : le `SUIVI.md` et `docs/mesures.md` du projet. D
   `lecteur` ni d'`architecte` ensuite, sauf contradiction entre constats ou test échoué. Avant de rejeter un constat de timeout,
   vérifier l'option réellement activée (timeout configuré ≠ appliqué : ex. `throwOnRequestTimeout` absent dans `s3.ts:12`).
 - **Analyse / enquête / audit de code** : `cx.sh analyste` (astra medium) par défaut ; `cx.sh enqueteur` (astra high) pour
-  l'enquête difficile ou à enjeu. **xhigh : jamais** (décision Nolann 12/10, 2× le coût pour ~1 bug de plus). Pas de Codex `lecteur` pour
+  l'enquête difficile ou à enjeu. **xhigh : jamais** (décision l'utilisateur 12/10, 2× le coût pour ~1 bug de plus). Pas de Codex `lecteur` pour
   un gros audit de lecture : Claude direct (agent à partir de ~3 fichiers).
 - **Écriture de code** : `executant` sol low écrit (tâches bornées contrôlées par tests ; low = medium sur 5 exercices du 13/10, non validé en général) ; `relecteur`/astra relit ; Claude vérifie une fois.
 - **Pas satisfait** : Claude ne renvoie pas à Codex en boucle. Il corrige seul ; si bloqué → `architecte` Claude (Opus) ; sur le
@@ -46,7 +46,7 @@ Source de vérité des mesures : le `SUIVI.md` et `docs/mesures.md` du projet. D
 | lecteur | gpt-6-luna low, read-only |
 | chercheur | luna low + `--search` |
 | executant | gpt-6.1-sol low, workspace-write |
-| visuel | astra high, workspace-write : SEULEMENT sur demande de Nolann (quota lourd), pour maquette / UI / CSS / logo / animation ; sinon Opus ultracode (cx.sh refuse `executant` si la consigne est visuelle) |
+| visuel | astra high, workspace-write : SEULEMENT sur demande de l'utilisateur (quota lourd), pour maquette / UI / CSS / logo / animation ; sinon Opus ultracode (cx.sh refuse `executant` si la consigne est visuelle) |
 | relecteur | sol medium, read-only |
 | architecte | astra high (avis dur, avec parcimonie : quota) |
 | analyste | astra medium read-only (enquête courante) |
@@ -63,18 +63,18 @@ Table provisoire (séries 4-6). Discipline de Codex installée dans `~/.codex/AG
 
 ## Tâches visuelles
 **Règle dure (18/10)** : le visuel consomme beaucoup de quota Codex ; **par défaut on ne l'envoie PAS à Codex : Opus ultracode
-(moins cher, sûr)**. Seulement si Nolann le demande explicitement : toute tâche visuelle (maquette, UI, CSS, logo, animation)
+(moins cher, sûr)**. Seulement si l'utilisateur le demande explicitement : toute tâche visuelle (maquette, UI, CSS, logo, animation)
 va alors à `cx.sh visuel` (gpt-6-astra high, écriture), jamais à `executant` (sol low : v5b a fait glisser les chats). Brief dans un
 fichier avec les captures de référence ; `architecte` Codex = lecture seule, il ne peut rien modifier.
 Codex en read-only écrit du code visuel sans le voir. Le brief donne : dimensions exactes, zone utile, polices, marges, palette
 (fixer fond ET texte, pas de carte dans une carte), noms exacts des états/props existants, états transitoires à tester, « rendre le
 fichier complet ». Boucle : Codex écrit → Claude applique + capture → défauts renvoyés à Codex. Tâche bornée (1 fichier) ≈ 4 min.
-Normaliser les CRLF en fin. Images : skill `prompts-chatgpt-images`, validation de Nolann avant de figer.
+Normaliser les CRLF en fin. Images : skill `prompts-chatgpt-images`, validation de l'utilisateur avant de figer.
 
 ## Quota (OpenAI Plus)
-- Fenêtres 5 h et hebdo partagées entre CLI, appli, Work, agents (le chat normal est à part). Nolann utilise Codex aussi : mesurer en relatif.
+- Fenêtres 5 h et hebdo partagées entre CLI, appli, Work, agents (le chat normal est à part). l'utilisateur utilise Codex aussi : mesurer en relatif.
 - **Sonde fraîche** (`codex exec` d'une ligne) avant de lire une jauge (une sonde périmée a donné 99 % à tort). Budget +25 points
   depuis la jauge fraîche ; +10 à +12 pour un simple test. Équilibrer Claude/Codex si écart > 15 points.
 - **Calibrage** : en fin de session « hard », viser ~10 % restant côté OpenAI (ni 0 %, ni 50 %).
-- L'appli montre le % RESTANT, nos scripts le % UTILISÉ : toujours convertir pour Nolann.
+- L'appli montre le % RESTANT, nos scripts le % UTILISÉ : toujours convertir pour l'utilisateur.
 - Plus de quota : pipeline Claude habituel, images mises en pause (SUIVI.md : prompt, schéma, état) jusqu'au retour du quota.

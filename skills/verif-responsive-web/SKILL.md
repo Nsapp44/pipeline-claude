@@ -22,5 +22,5 @@ Obligatoire avant « fait » sur toute page ou composant modifié.
    `prefers-reduced-motion`.
 7. Toujours `resize_window` preset `desktop` à la fin.
 
-Rapport : une ligne par taille (OK / problème), captures montrées à Nolann. Plus de 2-3 captures → agent `testeur`.
+Rapport : une ligne par taille (OK / problème), captures montrées à l'utilisateur. Plus de 2-3 captures → agent `testeur`.
 Piège : une capture prise pendant l'animation d'entrée paraît vide ; attendre 1 s ou scroller.

@@ -107,7 +107,7 @@ Ne jamais se connecter à claude.ai dans le navigateur pour « voir » la maquet
   dans `SUIVI.md` / la SPEC, sinon le code suivra l'ancien plan.
 - **Thème sombre** vérifié (contrôle 5) pour tout ce qui doit s'y afficher ; l'appli finale reste claire.
 - Dire en deux lignes : lien du canevas, version, planches modifiées, questions en attente.
-- **Tour de retours** (méthode validée par Nolann, « tu peux clairement garder tout ça ») :
+- **Tour de retours** (méthode validée par l'utilisateur, « tu peux clairement garder tout ça ») :
   1) noter ses réponses dans `SUIVI.md` / la SPEC / le CLAUDE.md du projet (décisions, plan des blocs) ;
   2) modifier les sources, reconstruire, refaire les contrôles 1 à 5 et le parcours cliqué ; 3) publier une
   **nouvelle version** du même canevas ; 4) la note orange ne garde que les questions encore ouvertes (une
@@ -115,12 +115,12 @@ Ne jamais se connecter à claude.ai dans le navigateur pour « voir » la maquet
   Un exemple dessiné (valeur, message d'erreur) n'est qu'un exemple : ne pas le figer dans la SPEC sans le dire.
 - Modifier les sources par Edit, ou par un petit script Python écrit avec Write : un heredoc bash transforme
   `\\n` en vrai retour à la ligne dans le source (chaîne non terminée), et le Python Windows ne lit pas `/c/...`.
-- **Ménage après validation (Nolann, 11/10 : un Sonnet est reparti d'une maquette « entre-deux »)** : dès qu'une
+- **Ménage après validation (l'utilisateur, 11/10 : un Sonnet est reparti d'une maquette « entre-deux »)** : dès qu'une
   maquette est validée et finie, le faire tout de suite pour que les conversations et agents suivants ne se trompent
   pas : 1) déplacer les anciennes versions (planches, HTML, générateurs obsolètes) dans `maquette\_archive\<date>\`
   (jamais supprimer) ; 2) ne laisser que la référence et ce qui est en cours ; 3) retirer les liens morts entre
   maquettes ; 4) écrire en tête de `SUIVI.md` un bloc « MAQUETTE QUI FAIT FOI » (fichier ou lien du canevas + version,
-  ce qui est archivé, ce qui reste à faire) ; 5) en cas de doute sur la référence, montrer une capture à Nolann et
+  ce qui est archivé, ce qui reste à faire) ; 5) en cas de doute sur la référence, montrer une capture à l'utilisateur et
   lui demander avant de dessiner.
 - Pas de code d'interface tant que l'utilisateur n'a pas validé la maquette et répondu aux questions.
   Un **point maquette** (Opus ultracode, vraie appli lancée, captures, comparaison à la maquette, maquette

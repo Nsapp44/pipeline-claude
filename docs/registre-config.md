@@ -2,7 +2,7 @@
 
 But : quand le point mensuel (ou un « j'ai mis à jour ») relit skills, agents et règles, ce fichier donne le contexte : pourquoi ça existe, ce qui a été mesuré, quoi vérifier. À tenir à jour à chaque ajout. Ce qui a changé est détecté par `outils/inventaire.ps1` ; ce fichier explique.
 
-Travail sur plusieurs comptes / conversations : l'inventaire ne voit que les dossiers qu'on lui donne (`-Extra "D:\autre\.claude"`). Pour un autre compte, Nolann dit « mis à jour sur le compte X, dossier Y ».
+Travail sur plusieurs comptes / conversations : l'inventaire ne voit que les dossiers qu'on lui donne (`-Extra "D:\autre\.claude"`). Pour un autre compte, l'utilisateur dit « mis à jour sur le compte X, dossier Y ».
 
 | Élément | Pourquoi il existe | Mesuré / daté | À vérifier au point |
 |---|---|---|---|
@@ -17,13 +17,13 @@ Travail sur plusieurs comptes / conversations : l'inventaire ne voit que les dos
 | Skill `installateur-msi` | Livrer une appli Windows (Python/PyInstaller) avec un vrai installateur .msi WiX 5 (écrans, raccourcis, « Lancer l'appli ») ; évite de réécrire le .wxs de zéro | 11/10/2026 | chemins de référence toujours valides ? WiX 5.0.2 |
 | Skill `prompts-chatgpt-images` | Produit physique : écrire des prompts d'images (ChatGPT / Nano Banana) lisibles comme des plans, pour modéliser en CAO ; né d’un projet de produit physique. Un seul prompt (coupe de profil) au premier envoi | 14/10/2026 | utile tant que GPT génère les visuels ; voir `codex-gpt` |
 | Skill `web-design-guidelines` | Installé tel quel de Vercel (auteur vercel, v1.0.0) : revue d'une interface web contre les Web Interface Guidelines (accessibilité, UX) | 10/10/2026 | encore appelé ? sinon supprimer |
-| Skill `menage-claude-md` | Ramener un CLAUDE.md de PROJET sous ~15 Ko sans rien perdre (détail déplacé dans `docs/`), lancé quand le hook `claude_md_taille` le signale. Exclut le CLAUDE.md global (décision de Nolann 12/10) | 12/10/2026 | seuil 15 Ko encore juste |
+| Skill `menage-claude-md` | Ramener un CLAUDE.md de PROJET sous ~15 Ko sans rien perdre (détail déplacé dans `docs/`), lancé quand le hook `claude_md_taille` le signale. Exclut le CLAUDE.md global (décision de l'utilisateur 12/10) | 12/10/2026 | seuil 15 Ko encore juste |
 | Dossier `synced` | Skills synchronisés par l'appli Claude (`built-in-browser`, `chrome-browser`, ...), licence propriétaire : ne pas les modifier, ils sont recréés | — | rien à faire |
 | Hooks `pause_longue`, `claude_md_taille`, `conso_5h`, `protege_fichiers` | Pause > 1 h = cache perdu (bloque le message de reprise) ; CLAUDE.md trop gros ; jauge 5 h ; protection de fichiers | 12/10/2026 | encore utiles / bloquants ? |
 | Règles CLAUDE.md global : Sonnet par défaut, effort medium, délégation obligatoire | Coût mesuré : Sonnet = Opus en note, ~45-50 % moins cher | 12-17/10/2026 | un nouveau modèle change-t-il la donne ? |
 | Barrière « maquette = Opus ultracode » (CLAUDE.md global, section interfaces) | Une session Sonnet a fait/évité une maquette sans appliquer la règle (le « ou » laissait le choix). Barrière avant + filet de retour Opus. Changement léger = Sonnet + relecture `architecte` des captures, rapport avant/après + verdict obligatoire | 17/10/2026 | encore des maquettes faites sur Sonnet ? |
 | Règle « fin de sujet = proposer une nouvelle conversation » (CLAUDE.md global, contexte court) | Cas vécu 17/10 (conv Bureau entreprise) : proposition faite trop tard, après compaction. Sujet lié = nouvelle conv quand même, SUIVI.md porte le contexte | 17/10/2026 | proposée à temps ? |
-| Rôle `cx.sh visuel` + refus d'`executant` sur consigne visuelle (cx.sh, EXECUTANT.md, CLAUDE.md global) | v5b (maquette chats) faite par `executant` sol low : éléments qui glissent ; `architecte` Codex est en lecture seule. Visuel = astra high avec écriture, mais sur demande seulement : le visuel brûle le quota Codex, Opus ultracode est moins cher (Nolann 18/10) | 18/10/2026 | encore des tâches visuelles passées en `executant` (CX_FORCE) ? |
+| Rôle `cx.sh visuel` + refus d'`executant` sur consigne visuelle (cx.sh, EXECUTANT.md, CLAUDE.md global) | v5b (maquette chats) faite par `executant` sol low : éléments qui glissent ; `architecte` Codex est en lecture seule. Visuel = astra high avec écriture, mais sur demande seulement : le visuel brûle le quota Codex, Opus ultracode est moins cher (l'utilisateur 18/10) | 18/10/2026 | encore des tâches visuelles passées en `executant` (CX_FORCE) ? |
 | Routine : `point-mensuel-pipeline-ia` | Rendez-vous réguliers de veille (exception à « Planificateur Windows ») | 17/10/2026 | — |
 
 ## Journal des changements décidés

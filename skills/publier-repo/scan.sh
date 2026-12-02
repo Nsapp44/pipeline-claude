@@ -20,5 +20,5 @@ echo "== Messages de commit et auteurs"
 out=$(git log --all --format='%h %an <%ae> %s%n%b' | grep -i -E "$pat"); [ -n "$out" ] && { echo "$out"; bad=1; }
 echo "== Chemins personnels / secrets courants"
 out=$(git grep -n -I -E 'C:\\Users\\|/Users/[A-Za-z]+/|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}' -- . | cut -c1-160); [ -n "$out" ] && { echo "$out"; bad=1; }
-if [ $bad -eq 0 ]; then echo "PROPRE"; else echo "TROUVE : corriger (si l'historique est touche : reecrire + push force, jamais sans accord de Nolann)"; fi
+if [ $bad -eq 0 ]; then echo "PROPRE"; else echo "TROUVE : corriger (si l'historique est touche : reecrire + push force, jamais sans accord de l'utilisateur)"; fi
 exit $bad
